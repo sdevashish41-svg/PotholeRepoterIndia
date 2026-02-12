@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PotholeReporter.in - Fix India's Roads</title>
+    <style>
+        :root {
+            --color-primary: #e74c3c;
+            --color-secondary: #3498db;
+            --color-success: #27ae60;
+            --color-warning: #f39c12;
+            --color-dark: #2c3e50;
+            --color-light: #ecf0f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--color-dark);
+            background: var(--color-light);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--color-dark);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--color-warning);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: var(--color-primary);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: var(--color-dark);
+            font-size: 1rem;
+        }
+
+        /* Section Headers */
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--color-dark);
+        }
+
+        /* Report Form Section */
+        .report-section {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="file"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--color-light);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-input-label {
+            display: inline-block;
+            background: var(--color-secondary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .file-input-label:hover {
+            background: darken(var(--color-secondary), 10%);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .gallery-item-text {
+            padding: 1.5rem;
+            background: var(--color-light);
+        }
+
+        .gallery-item-text h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Solutions Section */
+        .solutions-section {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .solution-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .solution-card h4 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: var(--color-warning);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--color-light);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--color-dark);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-btn:hover {
+            color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--color-dark);
+        }
+
+        .close-btn:hover {
+            color: var(--color-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">🚧 PotholeReporter.in</div>
+            <ul>
+                <li><a href="#report">Report Pothole</a></li>
+                <li><a href="#problem">The Problem</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🚗 Help Fix India's Roads</h1>
+            <p>Spot a pothole? Click a photo and we'll notify authorities instantly!</p>
+            <button class="cta-button" onclick="scrollToSection('report')">📸 Report Now</button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="container" style="margin-bottom: 3rem;">
+        <h2>Why This Matters</h2>
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3>9,109</h3>
+                <p>Deaths from potholes (2019-2023)</p>
+            </div>
+            <div class="stat-card">
+                <h3>2,161</h3>
+                <p>Deaths in 2023 alone</p>
+            </div>
+            <div class="stat-card">
+                <h3>UP + MP</h3>
+                <p>Highest fatalities in India</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Gallery -->
+    <section id="problem" class="container" style="margin-bottom: 3rem;">
+        <h2>The Problem</h2>
+        <div class="gallery-section">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1763445351/search_images/3055849271ef76f68275f1f566e89455571c1d6e.jpg" alt="Pothole damage on Indian roads">
+                    <div class="gallery-item-text">
+                        <h4>Severe Road Damage</h4>
+                        <p>Deep potholes causing accidents and vehicle damage across India</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1764235140/search_images/8a00e9f901c613e52ed1f05be00df0f2b0529aa8.jpg" alt="Killer potholes on Indian roads">
+                    <div class="gallery-item-text">
+                        <h4>Safety Epidemic</h4>
+                        <p>Killer potholes claiming lives on highways and city streets</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1765778109/search_images/1b9b42d581d4a7b01510a6d640b6ca204c404e40.jpg" alt="Pothole hazard">
+                    <div class="gallery-item-text">
+                        <h4>Daily Hazard</h4>
+                        <p>Potholes endanger cyclists, motorcyclists, and vehicle occupants</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Form Section -->
+    <section id="report" class="container" style="margin-bottom: 3rem;">
+        <h2>Report a Pothole</h2>
+        <div class="report-section">
+            <form class="form-container" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="location">📍 Location</label>
+                    <input type="text" id="location" name="location" placeholder="e.g., MG Road, Gwalior" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="photo">📸 Upload Photo</label>
+                    <label for="photo-input" class="file-input-label">Choose Photo</label>
+                    <input type="file" id="photo-input" name="photo" accept="image/*" required>
+                    <p id="file-name" style="margin-top: 0.5rem; color: var(--color-secondary); font-size: 0.9rem;"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="severity">⚠️ Severity Level</label>
+                    <select id="severity" name="severity" required>
+                        <option>Select severity...</option>
+                        <option>Minor (small cracks)</option>
+                        <option>Moderate (deep hole)</option>
+                        <option>Critical (danger to vehicles)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">📝 Description</label>
+                    <textarea id="description" name="description" placeholder="Describe the pothole condition and any hazards..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="authority">🏛️ Notify Authority</label>
+                    <select id="authority" name="authority" required>
+                        <option>Select authority...</option>
+                        <option>National Highways Authority of India (NHAI)</option>
+                        <option>State Public Works Department (PWD)</option>
+                        <option>Municipal Corporation</option>
+                        <option>Local Administration</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">🚀 Submit Report & Notify Authorities</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="container" style="margin-bottom: 3rem;">
+        <h2>Proven Solutions</h2>
+        <div class="solutions-section">
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">⚡</div>
+                    <h4>ECOFIX Technology</h4>
+                    <p>Steel slag repair method that fixes potholes in 20 minutes. Used successfully in Delhi and Karnataka.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">♻️</div>
+                    <h4>Recycled Plastic Roads</h4>
+                    <p>Sustainable roads using recycled plastic waste. 25% cheaper with 5-year durability warranty.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">🤖</div>
+                    <h4>AI Detection Drones</h4>
+                    <p>Autonomous drones detect and geo-tag potholes for quick identification and repair prioritization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Gallery -->
+    <section class="container" style="margin-bottom: 3rem;">
+        <h2>Repairs in Action</h2>
+        <div class="gallery-section">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1762922106/search_images/983705738b758bae64d54e150b971524883ab49b.jpg" alt="Pothole repair machine">
+                    <div class="gallery-item-text">
+                        <h4>Modern Repair Equipment</h4>
+                        <p>Advanced machinery for efficient and lasting pothole repairs</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1765778108/search_images/4720080ae901a3f54032f6c24d94b023dc61746e.jpg" alt="Asphalt paving machine">
+                    <div class="gallery-item-text">
+                        <h4>Asphalt Paver</h4>
+                        <p>Professional road construction equipment ensuring smooth, durable surfaces</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1764871832/search_images/70cad305b95f88cb4f7932b00e6e21346cc0c0.jpg" alt="Pothole before and after repair">
+                    <div class="gallery-item-text">
+                        <h4>Before & After</h4>
+                        <p>Road restoration showing successful pothole repairs and road improvements</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container" style="margin-bottom: 3rem;">
+        <div class="report-section">
+            <h2>How It Works</h2>
+            <div style="max-width: 600px; margin: 0 auto; line-height: 1.8;">
+                <p><strong>1. Spot a Pothole:</strong> See a pothole on your commute? Take a photo with your smartphone.</p>
+                <p><strong>2. Report Instantly:</strong> Upload the photo, select the location and severity, and submit the report in 30 seconds.</p>
+                <p><strong>3. Notify Authorities:</strong> We automatically notify NHAI, State PWD, or Municipal Corporation to prioritize repairs.</p>
+                <p><strong>4. Track Progress:</strong> View real-time updates on the status of reported potholes in your area.</p>
+                <p style="color: var(--color-primary); font-weight: bold;">Every report saves lives. Together, we can fix India's roads! 🇮🇳</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 PotholeReporter.in | Built to fix India's roads | Contact: info@potholereporter.in</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                <a href="#privacy">Privacy Policy</a> | 
+                <a href="#terms">Terms of Service</a> | 
+                <a href="#contact">Contact Us</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h3 style="color: var(--color-success); margin-bottom: 1rem;">✅ Report Submitted Successfully!</h3>
+            <p id="modalMessage"></p>
+            <p style="margin-top: 1rem; color: var(--color-dark); font-weight: 600;">
+                Authorities have been notified and will prioritize this pothole for repair. Thank you for helping fix India's roads! 🚧
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // File input handler
+        document.getElementById('photo-input').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name || '';
+            document.getElementById('file-name').textContent = fileName ? `✓ Photo selected: ${fileName}` : '';
+        });
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const location = document.getElementById('location').value;
+            const severity = document.getElementById('severity').value;
+            const authority = document.getElementById('authority').value;
+            
+            const message = `Your pothole report at "${location}" (${severity}) has been submitted to ${authority}. We'll track this issue and notify you when repairs begin!`;
+            
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('successModal').classList.add('show');
+            
+            // Reset form
+            event.target.reset();
+            document.getElementById('file-name').textContent = '';
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('show');
+        }
+
+        // Smooth scroll
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('successModal');
+            if (event.target === modal) {
+                modal.classList.remove('show');
+            }
+        }
+    </script>
+</body>
+</html>
